@@ -1,0 +1,192 @@
+/* City V — editorial surfaces, navy navigation and restrained gold details. */
+:root {
+  --bg-canvas:#F8FAFC; --bg-card:#FFF; --bg-subtle:#F1F5F9; --border-card:#E2E8F0;
+  --navy-deep:#0B192C; --navy-primary:#1E293B; --navy-hover:#334155;
+  --gold-accent:#C5A059; --gold-light:#D4AF37; --gold-hover:#B08D48; --gold-subtle:rgba(197,160,89,.14);
+  --text-primary:#0F172A; --text-secondary:#475569; --text-muted:#94A3B8; --text-on-dark:#F8FAFC;
+  --party-pan:#1D4ED8; --party-morena:#881337; --party-pri:#15803D; --party-mc:#EA580C;
+  --party-pvem:#4D7C0F; --party-pt:#B91C1C; --party-prd:#CA8A04; --party-naem:#0891B2;
+  --sentiment-pos:#16A34A; --sentiment-neg:#DC2626;
+  --pan-navy:var(--navy-deep); --pan-navy-2:var(--navy-primary); --pan-blue:var(--navy-primary);
+  --pan-blue-lt:var(--navy-hover); --pan-sky:var(--gold-accent); --pan-sky-pale:var(--bg-subtle);
+  --pan-gold:var(--gold-accent); --pan-gold-soft:var(--gold-subtle);
+  --c-magenta:var(--navy-primary); --c-magenta-dk:var(--navy-deep);
+  --c-bg:var(--bg-canvas); --c-surface:var(--bg-card); --c-border:var(--border-card);
+  --c-ink:var(--text-primary); --c-text:var(--text-secondary); --c-muted:var(--text-secondary);
+  --pri-red:var(--navy-primary); --pri-red-dark:var(--navy-deep); --pri-green:var(--gold-accent);
+  --pri-green-dark:var(--gold-hover); --pri-grey:var(--text-secondary); --pri-pill:var(--bg-subtle);
+  --color-pos:var(--sentiment-pos); --color-neg:var(--sentiment-neg);
+  --gradient-institucional:linear-gradient(135deg,#0B192C,#132743); --gradient-sidebar:linear-gradient(#FFF,#FFF);
+  --radius-lg:16px; --radius-md:12px; --radius-sm:10px;
+  --shadow-card:0 2px 10px -2px rgba(15,23,42,.05); --shadow-pop:0 20px 64px rgba(15,23,42,.14);
+}
+html { scroll-padding-bottom:100px; }
+body { background:var(--bg-canvas); color:var(--text-primary); }
+button,a,input,select { -webkit-tap-highlight-color:transparent; }
+button { touch-action:manipulation; }
+button:hover:not(:disabled) { transform:none; }
+.fade-efecto { animation:none; opacity:1; }
+#panel-totales-municipio { animation:none; opacity:1; }
+:focus-visible { outline:3px solid var(--gold-accent); outline-offset:3px; }
+::-webkit-scrollbar-thumb { background:#CBD5E1; }
+::-webkit-scrollbar-thumb:hover { background:#94A3B8; }
+.cuadrante,.tarjeta-perla,.dona-candidato { background:#FFF; border:1px solid var(--border-card); box-shadow:var(--shadow-card); animation:none; }
+.cuadrante:hover,.dona-candidato:hover { box-shadow:var(--shadow-card); transform:none; }
+.cuadrante::before { background:var(--gold-accent); height:2px; }
+.panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--bg-subtle); margin-bottom:14px; }
+.panel-header h2 { font-size:16px; letter-spacing:-.5px; }
+.panel-header h2::before { background:var(--gold-accent); box-shadow:none; width:4px; height:18px; border-radius:2px; }
+.panel-body { padding-inline:20px; scrollbar-gutter:stable; }
+.panel-header h2 .acento,.titulo-seccion .acento { color:var(--text-secondary); }
+.btn-proyeccion,.btn-magenta,.btn-gestion-encuestas,.btn-hallazgos { background:var(--navy-deep); color:#FFF; border:1px solid var(--navy-deep); box-shadow:none; border-radius:10px; letter-spacing:0; }
+.btn-proyeccion:hover:not(:disabled),.btn-magenta:hover:not(:disabled),.btn-gestion-encuestas:hover,.btn-hallazgos:hover { background:var(--navy-hover); box-shadow:none; }
+#botones-globales-flotantes .btn-proyeccion,#botones-globales-flotantes .btn-magenta { background:var(--navy-deep); border:1px solid var(--border-card); border-radius:10px; box-shadow:var(--shadow-card); }
+.btn-gestion-encuestas::before { content:none; }
+.btn-hallazgos { background:var(--bg-subtle); color:var(--navy-primary); border-color:var(--border-card); }
+.btn-hallazgos:hover { color:#FFF; }
+.tab-btn { color:var(--text-secondary); }
+.tab-btn.activo,.tab-btn.activo-gradiente { color:var(--navy-primary); -webkit-text-fill-color:var(--navy-primary); border-color:var(--gold-accent); }
+.tab-btn.activo-gradiente::after { background:var(--gold-accent); }
+.tabs-container-mini { background:var(--bg-subtle); border:1px solid var(--border-card); padding:4px; border-radius:12px; }
+.tab-btn-mini { border-radius:8px; color:var(--text-secondary); }
+.tab-btn-mini.activo { background:var(--navy-deep); color:#FFF; box-shadow:none; }
+.tab-btn-mini:hover:not(.activo),.tab-metrica:hover:not(.activo) { background:#E2E8F0; color:var(--navy-primary); }
+.tab-metrica { border-color:var(--border-card); background:var(--bg-subtle); color:var(--text-secondary); }
+.tab-metrica.activo { background:var(--navy-deep); color:#FFF; border-color:var(--navy-deep); box-shadow:none; }
+.texto-gradiente { background:none; color:var(--navy-primary); -webkit-text-fill-color:var(--navy-primary); }
+#panel-totales-municipio { background:#FFF; border-right:1px solid var(--border-card); box-shadow:none; padding:22px 20px; }
+.sidebar-brand { background:var(--gradient-institucional); border:1px solid #C5A05960; border-radius:14px; padding:22px 18px; box-shadow:none; gap:12px; margin-bottom:20px; }
+.sidebar-brand .marca-dot { width:3px; height:38px; background:var(--gold-accent); box-shadow:none; }
+.sidebar-titulo { color:#FFF; font-size:20px; letter-spacing:-.6px; }
+.sidebar-subtitulo { color:#CBD5E1; font-size:9px; line-height:1.6; letter-spacing:.8px; margin-top:7px; }
+.brand-eyebrow { display:block; font-size:9px; letter-spacing:1.4px; text-transform:uppercase; font-weight:700; color:#D4B77D; margin-bottom:9px; }
+.global-stats-grid { border:0; box-shadow:none; padding:0; gap:10px; margin-top:8px; }
+.global-stat-item { padding:13px 12px; background:var(--bg-canvas); border:1px solid var(--border-card); border-radius:12px; }
+.global-stat-item span { background:none; border:0; padding:0; color:var(--text-secondary); letter-spacing:.5px; font-size:9px; }
+.global-stat-item b { font-size:21px; color:var(--text-primary); letter-spacing:-.6px; font-variant-numeric:tabular-nums; }
+.global-ganador,.ganador-highlight { background:var(--gold-subtle); border:1px solid #C5A05955; color:var(--navy-deep); box-shadow:none; border-radius:10px; }
+.global-ganador { margin-top:14px; font-size:12px; padding:12px; }
+.grafica-card-sidebar.tarjeta-perla { border-top:1px solid var(--border-card); box-shadow:none; padding:16px 12px; }
+.barra-progreso { background:var(--border-card); }
+.barra-progreso-fill { background:var(--gold-accent); }
+.stats-header { background:var(--bg-canvas); border-color:var(--border-card); gap:12px; padding:12px; }
+.stat-cell .lbl { color:var(--text-secondary); letter-spacing:.4px; }
+.stat-cell b { font-variant-numeric:tabular-nums; }
+#stat-meta-container,#g-stat-meta-container { background:var(--bg-subtle); color:var(--navy-primary); border:1px solid var(--border-card); }
+#g-stat-meta-container span { color:var(--navy-primary); }
+.tabla-promovidos th { background:var(--bg-subtle); color:var(--text-secondary); border-color:var(--border-card); letter-spacing:.5px; padding:12px; }
+.tabla-promovidos td { padding:12px; }
+.tabla-promovidos tr:hover td { background:var(--bg-canvas); }
+.vista-lista-scroll { overflow:auto; }
+.sidebar-logo-footer { border-top:1px solid var(--border-card); margin-top:20px; padding-top:20px; }
+.pri-logo-container { background:#FFF; box-shadow:none; border:0; }
+.logo-legal,.logo-estado { color:var(--text-secondary); }
+#mapa-wrapper { animation:none; }
+#mapa-atizapan .leaflet-tile-pane { filter:grayscale(1); }
+#buscador-contenedor { border:1px solid var(--border-card); border-radius:12px; box-shadow:0 4px 24px #0F172A14; }
+#input-buscador { color:var(--text-primary); }
+#btn-buscar,#btn-restaurar-mapa { background:var(--navy-deep); border:1px solid var(--navy-deep); color:#FFF; border-radius:8px; box-shadow:none; }
+#btn-buscar:hover,#btn-restaurar-mapa:hover { background:var(--navy-hover); }
+#leyenda-mapa { background:#FFF; border:1px solid var(--border-card); box-shadow:var(--shadow-card); border-radius:12px; }
+.badge-admin-corner { background:#FFF; border:1px solid var(--border-card); color:var(--navy-primary); box-shadow:var(--shadow-card); animation:none; backdrop-filter:none; }
+.punto-online { background:var(--gold-accent); box-shadow:none; animation:none; }
+.modal-content { border-top:3px solid var(--gold-accent); box-shadow:var(--shadow-pop); }
+.modal-titulo { color:var(--navy-deep); letter-spacing:-.6px; }
+.modal-content input,.modal-content select,.modal-content textarea { border-color:var(--border-card); background:var(--bg-canvas); color:var(--text-primary); }
+.toast-exito { background:var(--navy-deep); box-shadow:var(--shadow-card); }
+.pantalla-carga { background:#FFFFFFF5; }
+.login-page { min-height:100dvh; overflow-y:auto; padding:32px 20px; background:var(--bg-canvas); background-image:linear-gradient(90deg,transparent calc(50% - .5px),#E2E8F055 50%,transparent calc(50% + .5px)); }
+.login-page .blob,.login-page .floating-icons,.login-page .electoral-grid-bg { display:none; }
+.login-wrapper { width:100%; max-width:460px; border-radius:20px; background:#FFF; border:1px solid var(--border-card); box-shadow:0 24px 80px #0B192C0D; backdrop-filter:none; animation:none; padding-bottom:28px; }
+.login-card-top { background:var(--navy-deep); color:#D4B77D; font-size:10px; letter-spacing:2.5px; padding:26px 20px 54px; }
+.logo-badge { width:96px; height:96px; border-radius:20px; border:1px solid var(--border-card); box-shadow:0 0 0 7px #FFF; padding:12px; margin-bottom:26px; }
+.rescala-title { color:var(--navy-deep); font-size:clamp(24px,5vw,30px); letter-spacing:-1px; gap:7px; }
+.rescala-title span { color:var(--navy-primary); }
+.login-subtitle { color:var(--text-secondary); font-size:10px; letter-spacing:1px; line-height:1.8; margin:10px 0 28px; }
+.form-group label { color:var(--navy-primary); font-size:10px; letter-spacing:1px; margin-bottom:9px; }
+.input-box input { border:1px solid var(--border-card); background:var(--bg-canvas); color:var(--text-primary); min-height:50px; border-radius:10px; font-size:16px; }
+.input-box svg,.input-box:focus-within svg { color:var(--text-secondary); }
+.input-box input:focus { border-color:var(--gold-accent); background:#FFF; box-shadow:0 0 0 3px var(--gold-subtle); }
+.btn-ingresar { background:var(--navy-deep); color:#FFF; box-shadow:none; min-height:52px; letter-spacing:.5px; font-size:11px; border-radius:10px; }
+.btn-ingresar:hover { background:var(--navy-hover); transform:none; box-shadow:none; }
+.login-footer { border-color:var(--border-card); color:var(--text-secondary); gap:12px; flex-wrap:wrap; justify-content:center; font-size:9px; }
+.footer-dot { background:var(--gold-accent)!important; box-shadow:none!important; width:5px; height:5px; }
+.error-alert { animation:none; color:#991B1B; }
+[hidden] { display:none!important; }
+#mobile-workspace,#mobile-navigation { display:none; }
+#legend-toggle { display:none; }
+.mobile-appbar { display:none; }
+@media(max-width:1200px) {
+ body.mobile-dashboard { overflow:auto; min-height:100dvh; height:auto; }
+ .mobile-dashboard #dashboard-layout { display:none!important; }
+ .mobile-dashboard #mobile-workspace { display:block; width:100%; min-height:100dvh; padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)); }
+ #mobile-workspace>section { min-width:0; }
+ .mobile-dashboard #mobile-navigation { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:fixed; inset:auto 0 0; z-index:3000; background:#FFF; border-top:1px solid var(--border-card); padding-bottom:env(safe-area-inset-bottom,0px); }
+ #mobile-navigation button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:70px; padding:8px 2px; border:0; border-top:2px solid transparent; background:#FFF; color:var(--text-secondary); font-size:10px; font-weight:700; }
+ #mobile-navigation button[aria-selected=true] { color:var(--navy-deep); border-top-color:var(--gold-accent); background:var(--bg-canvas); }
+ #mobile-navigation svg { width:21px; height:21px; }
+ .mobile-appbar { display:flex; align-items:center; gap:12px; min-height:66px; padding:10px 16px; background:#FFF; border-bottom:1px solid var(--border-card); }
+ .mobile-brand-mark { width:34px; height:34px; object-fit:contain; flex:none; }
+ .mobile-appbar strong { display:block; color:var(--navy-deep); font-size:13px; letter-spacing:-.4px; }
+ .mobile-appbar span { display:block; font-size:9px; color:var(--text-secondary); margin-top:3px; }
+ .mobile-logout { margin-left:auto; padding:12px 0 12px 10px; color:var(--navy-primary); font-size:11px; font-weight:700; }
+ .mobile-dashboard #mapa-wrapper,.mobile-dashboard #mapa-wrapper.modo-cuadrante { position:relative!important; inset:auto!important; width:100%!important; height:calc(100dvh - 142px - env(safe-area-inset-bottom,0px))!important; min-height:380px!important; border:0; border-radius:0; }
+ .mobile-dashboard #panel-totales-municipio { position:relative; inset:auto; display:block!important; width:100%!important; height:auto; padding:20px; border:0; }
+ .mobile-dashboard .cuadrante { width:auto; min-height:360px; margin:14px; max-width:calc(100% - 28px); overflow:hidden; }
+ .mobile-dashboard .cuadrante .panel-body { overflow:auto; }
+ .mobile-dashboard .grafica-principal-wrap { height:300px; min-height:300px; }
+ .mobile-dashboard #cuadrante-superior-izquierdo { min-height:550px; }
+ .mobile-dashboard #cuadrante-inferior-izquierdo { min-height:480px; }
+ .mobile-dashboard #cuadrante-superior-derecho { min-height:470px; }
+ .mobile-dashboard:not([data-has-section]) #cuadrante-superior-derecho { display:none; }
+ .mobile-dashboard #badge-bienvenida { display:none; }
+ .mobile-dashboard #buscador-contenedor { width:calc(100% - 24px); max-width:480px; top:12px; padding:6px; gap:5px; }
+ .mobile-dashboard #input-buscador { flex:1; min-width:0; width:70px; font-size:16px; padding-left:8px; }
+ .mobile-dashboard #btn-buscar,.mobile-dashboard #btn-restaurar-mapa { padding:11px 9px; font-size:10px; min-height:44px; }
+ .mobile-dashboard #botones-globales-flotantes { top:78px; width:calc(100% - 24px); flex-wrap:wrap; gap:6px; }
+ .mobile-dashboard #botones-globales-flotantes button { flex:1 1 140px; padding:11px 8px!important; min-height:44px; font-size:10px!important; }
+ .mobile-dashboard .leaflet-top { top:202px; }
+ .mobile-dashboard #leyenda-mapa { display:block!important; bottom:14px; left:12px; right:auto; width:min(280px,calc(100% - 80px)); padding:0; }
+ #legend-toggle { display:block; width:100%; min-height:44px; border:0; background:#FFF; color:var(--navy-primary); border-radius:12px; padding:12px; text-align:left; font-size:11px; font-weight:700; }
+ #legend-toggle::after { content:'+'; float:right; }
+ #legend-toggle[aria-expanded=true]::after { content:'−'; }
+ #legend-body { padding:0 12px 12px; }
+ #legend-body .leyenda-item { width:100%; min-height:36px; font-size:10px; }
+ #legend-body h4 { display:none; }
+ .mobile-result-tools { display:flex; flex-wrap:wrap; gap:8px; padding:16px 20px 0; }
+ .mobile-result-tools button { flex:1 1 auto; min-height:44px; padding:10px; border:1px solid var(--border-card); border-radius:9px; background:#FFF; color:var(--navy-primary); font-size:10px; font-weight:700; }
+ .mobile-upload { margin:16px 14px 0; min-height:46px; width:calc(100% - 28px); }
+ .mobile-dashboard .modal-content { width:calc(100% - 24px); max-height:calc(100dvh - 32px); overflow:auto; border-radius:16px; padding:22px 16px; }
+ .modal-content input,.modal-content select { min-height:46px; font-size:16px!important; }
+ .modal-content>.tabs-container,.modal-content>.tabs-container>div { display:flex; flex-wrap:wrap; gap:8px; }
+ .modal-content .tab-btn { margin-right:0; padding:10px 8px; min-height:44px; font-size:11px; }
+ .modal-content .modal-titulo { font-size:20px; padding-right:18px; line-height:1.4; }
+ .form-encuesta-grid { grid-template-columns:1fr!important; }
+ .mobile-dashboard .tabla-promovidos { min-width:580px; }
+ .mobile-dashboard .vista-lista-scroll { max-height:54dvh; overflow:auto; }
+ .mobile-dashboard .modal-tabla-scroll { max-height:52dvh; overflow:auto; }
+ .mobile-dashboard .escucha-dual-wrap { height:auto; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .mobile-dashboard .dona-candidato:nth-child(3) { grid-column:1 / -1; justify-self:center; }
+ .mobile-dashboard .escucha-comp-wrap { min-height:300px; }
+ .mobile-dashboard .stats-header { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .mobile-dashboard .stat-cell b { font-size:16px; }
+ .login-page { padding:22px 16px; }
+ .login-card-body { padding-inline:26px; }
+}
+@media(max-width:380px) { .login-card-body { padding-inline:20px; } .sidebar-titulo { font-size:18px; } .panel-header { flex-wrap:wrap; } .mobile-dashboard .escucha-dual-wrap { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+
+/* City V keeps its original Partido Verde logos and electoral data colors. */
+:root { --pvem-header:var(--navy-deep); --pvem-dark:var(--navy-primary); --pvem-mid:var(--navy-hover); --pvem-pill:var(--bg-subtle); }
+.login-title { color:var(--navy-deep); font-size:clamp(22px,5vw,28px); letter-spacing:-.7px; }
+.electoral-pill { color:var(--navy-primary); background:var(--bg-subtle); border:1px solid var(--border-card); }
+.electoral-pill svg { stroke:var(--navy-primary); }
+.logo-badge img { width:100%; height:100%; object-fit:contain; }
+::selection { background:var(--gold-subtle); color:var(--navy-deep); }
+input,textarea { caret-color:var(--navy-primary); }
+.leaflet-container { background:var(--bg-canvas); }
+.grafica-card-sidebar.tarjeta-perla { border-color:var(--border-card); }
+@media(max-width:1200px) {
+ .mobile-dashboard .grafica-card-sidebar { flex:none; height:290px; }
+ .mobile-dashboard .mobile-result-tools { padding:16px 20px 0; }
+}

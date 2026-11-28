@@ -6,9 +6,9 @@ function csrfFetch(url, options = {}) {
     return dashboardFetch(url, { ...options, headers, mode: 'same-origin', credentials: 'same-origin' });
 }
 
-const colorBorde = "#1b5e20";
-const colorFondo = "#38a838";
-const colorHover = "#2e8b2e"; 
+const colorBorde = "#0B192C";
+const colorFondo = "#1E293B";
+const colorHover = "#C5A059";
 const coloresPartidos = { 
     'PAN': '#1b538a', 'PRI': '#14532d', 'PRD': '#deb818', 'PVEM': '#38a838', 
     'PT': '#b8252d', 'MC': '#d16424', 'MORENA': '#96292d', 'NAEM': '#1c9695' 
@@ -324,7 +324,7 @@ function colorearMapaGlobalAhora() {
                 }
             } else {
                 if (capaResaltadaActual !== layer) {
-                    applyLayerStyle(layer, { fillColor: baseColor, fillOpacity: opacidad, weight: 1.5, color: '#1b5e20' });
+                    applyLayerStyle(layer, { fillColor: baseColor, fillOpacity: opacidad, weight: 1.5, color: '#0B192C' });
                 }
             }
         } else {
@@ -337,7 +337,7 @@ function colorearMapaGlobalAhora() {
                 }
             } else {
                 if (capaResaltadaActual !== layer) {
-                    applyLayerStyle(layer, { fillColor: colorFondo, fillOpacity: 0.45, weight: 1.5, color: '#1b5e20' });
+                    applyLayerStyle(layer, { fillColor: colorFondo, fillOpacity: 0.45, weight: 1.5, color: '#0B192C' });
                 }
             }
         }
@@ -372,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnProy.addEventListener('click', function() {
             modoProyeccion = !modoProyeccion;
             this.innerText = modoProyeccion ? "Ver resultados reales" : "Ver proyección";
-            this.style.background = modoProyeccion ? "#b8252d" : "linear-gradient(135deg, #38a838, #1b5e20)";
+            this.style.background = modoProyeccion ? "#334155" : "#0B192C";
             renderizarPestana();
             colorearMapaGlobal();
         });
@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnProyGlobal.addEventListener('click', function() {
             modoProyeccionGlobal = !modoProyeccionGlobal;
             this.innerText = modoProyeccionGlobal ? "Ver resultados reales" : "Ver proyección";
-            this.style.background = modoProyeccionGlobal ? "#b8252d" : "linear-gradient(135deg, #38a838, #1b5e20)";
+            this.style.background = modoProyeccionGlobal ? "#334155" : "#0B192C";
             renderizarPestanaGlobal();
             colorearMapaGlobal(); 
         });
@@ -464,7 +464,7 @@ function inicializarMapa() {
         .then(data => {
             capaGlobalAtizapan = L.geoJSON(data, {
                 renderer: rendererSecciones, 
-                style: { color: '#1b5e20', weight: 1.5, fillColor: colorFondo, fillOpacity: 0.45 },
+                style: { color: '#0B192C', weight: 1.5, fillColor: colorFondo, fillOpacity: 0.45 },
                 onEachFeature: function (feature, layer) {
                     var numSeccion = feature.properties.SECCION || feature.properties.seccion || feature.properties.Seccion; 
                     
@@ -478,7 +478,7 @@ function inicializarMapa() {
                     
                     layer.on('mouseover', function () { 
                         if (capaResaltadaActual !== layer) {
-                            applyLayerStyle(this, { fillColor: colorHover, fillOpacity: 0.75, weight: 2.5, color: '#1b5e20' });
+                            applyLayerStyle(this, { fillColor: colorHover, fillOpacity: 0.75, weight: 2.5, color: '#0B192C' });
                         }
                     });
                     
@@ -490,7 +490,7 @@ function inicializarMapa() {
                             if (filtroIntensidadActivo !== null && opacity !== filtroIntensidadActivo) {
                                 applyLayerStyle(this, { fillColor: '#e2e8f0', fillOpacity: 0.28, weight: 1.2, color: '#64748b' });
                             } else {
-                                applyLayerStyle(this, { fillColor: baseColor, fillOpacity: opacity, weight: 1.5, color: '#1b5e20' });
+                                applyLayerStyle(this, { fillColor: baseColor, fillOpacity: opacity, weight: 1.5, color: '#0B192C' });
                             }
                         }
                     });
@@ -549,7 +549,7 @@ function inicializarMapa() {
             if (filtroIntensidadActivo !== null && opacity !== filtroIntensidadActivo) {
                  applyLayerStyle(capaResaltadaActual, { fillColor: '#ffffff', fillOpacity: 0.2, weight: 1, color: '#cbd5e1' });
             } else {
-                 applyLayerStyle(capaResaltadaActual, { fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#1b5e20' });
+                 applyLayerStyle(capaResaltadaActual, { fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#0B192C' });
             }
             capaResaltadaActual = null; 
         }
@@ -583,7 +583,7 @@ function abrirDashboardElectoral(seccion, capa) {
         if (filtroIntensidadActivo !== null && opacity !== filtroIntensidadActivo) {
              applyLayerStyle(capaResaltadaActual, { fillColor: '#ffffff', fillOpacity: 0.2, weight: 1, color: '#cbd5e1' });
         } else {
-             applyLayerStyle(capaResaltadaActual, { fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#1b5e20' });
+             applyLayerStyle(capaResaltadaActual, { fillColor: baseColor, fillOpacity: opacity, weight: 1, color: '#0B192C' });
         }
     }
     
@@ -610,7 +610,7 @@ function abrirDashboardElectoral(seccion, capa) {
             const btnProy = document.getElementById('btn-toggle-proyeccion');
             if(btnProy) { 
                 btnProy.innerText = "Ver proyección"; 
-                btnProy.style.background = "linear-gradient(135deg, #38a838, #1b5e20)"; 
+                btnProy.style.background = "#0B192C";
             }
             
             seccionActivaFiltro = seccion;
@@ -680,7 +680,7 @@ function renderizarPestana() {
             modoProyeccion = false; 
             if(btnProy) { 
                 btnProy.innerText = "Ver proyección"; 
-                btnProy.style.background = "linear-gradient(135deg, #38a838, #1b5e20)"; 
+                btnProy.style.background = "#0B192C";
             } 
         }
     } else { 
@@ -713,9 +713,9 @@ function renderizarPestana() {
     const elGanador = document.getElementById('stat-ganador');
     const prefijo = modoProyeccion ? "Proyectado: " : "Ganador: ";
     if (fuenteDatos.ganador === 'PVEM') { 
-        elGanador.innerHTML = `<span class="texto-gradiente">🏆 ${prefijo}PVEM</span>`; 
+        elGanador.innerHTML = `<span class="texto-gradiente">${prefijo}PVEM</span>`;
     } else { 
-        elGanador.innerHTML = `<span style="color: #1e293b;">🏆 ${prefijo}${fuenteDatos.ganador}</span>`; 
+        elGanador.innerHTML = `<span style="color: #1e293b;">${prefijo}${fuenteDatos.ganador}</span>`;
     }
     destellar(elGanador);
 
@@ -819,7 +819,7 @@ function renderizarPestanaGlobal() {
             modoProyeccionGlobal = false; 
             if(btnProyG) { 
                 btnProyG.innerText = "Ver proyección"; 
-                btnProyG.style.background = "linear-gradient(135deg, #38a838, #1b5e20)"; 
+                btnProyG.style.background = "#0B192C";
             } 
         }
     } else { 
@@ -853,9 +853,9 @@ function renderizarPestanaGlobal() {
     const prefijoG = modoProyeccionGlobal ? "Proyectado: " : "Ganador: ";
     
     if (fuenteDatos.ganador === 'PVEM') { 
-        elGanadorGlobal.innerHTML = `<span class="texto-gradiente">🏆 ${prefijoG}PVEM</span>`; 
+        elGanadorGlobal.innerHTML = `<span class="texto-gradiente">${prefijoG}PVEM</span>`;
     } else { 
-        elGanadorGlobal.innerHTML = `<span style="color: #1e293b;">🏆 ${prefijoG}${fuenteDatos.ganador}</span>`; 
+        elGanadorGlobal.innerHTML = `<span style="color: #1e293b;">${prefijoG}${fuenteDatos.ganador}</span>`;
     }
     destellar(elGanadorGlobal);
 

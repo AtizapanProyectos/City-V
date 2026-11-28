@@ -110,7 +110,7 @@ function renderDashboardChart(context, config) {
         return existing;
     }
     existing?.destroy();
-    config.options = { ...config.options, animation: { duration: matchMedia('(max-width: 1024px), (prefers-reduced-motion: reduce)').matches ? 0 : 250 } };
+    config.options = { ...config.options, animation: matchMedia('(max-width: 1200px), (prefers-reduced-motion: reduce)').matches ? false : { duration: 250 } };
     return new Chart(context, config);
 }
 
@@ -146,7 +146,12 @@ function flushDashboardCharts() {
         if (dashboardCanvasVisible(canvas)) renderDashboardChart(canvas, config);
     }
     Object.values(Chart.instances).forEach(chart => {
-        if (chart.canvas && dashboardCanvasVisible(chart.canvas)) chart.resize();
+        if (chart.canvas && dashboardCanvasVisible(chart.canvas)) {
+            if (matchMedia('(max-width: 1200px), (prefers-reduced-motion: reduce)').matches) chart.options.animation = false;
+            chart.stop();
+            chart.resize();
+            chart.update('none');
+        }
     });
 }
 
@@ -157,7 +162,7 @@ function escapeDashboardText(value) {
 }
 
 const mobileDashboard = (() => {
-    const media = matchMedia('(max-width: 1024px)');
+    const media = matchMedia('(max-width: 1200px)');
     let workspace, navigation;
     let active = 'mapa';
     const positions = [];
@@ -207,7 +212,9 @@ const mobileDashboard = (() => {
             panels[id] = panel; workspace.appendChild(panel);
             const button = document.createElement('button');
             button.type = 'button'; button.id = `mobile-tab-${id}`; button.dataset.view = id;
-            button.setAttribute('role', 'tab'); button.setAttribute('aria-controls', panel.id); button.textContent = title;
+            button.setAttribute('role', 'tab'); button.setAttribute('aria-controls', panel.id); button.setAttribute('aria-label', title);
+            const navIcons = {"mapa":"<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z\"/><path d=\"M9 3v15m6-12v15\"/>","resultados":"<path d=\"M4 19h16M7 15V9m5 6V5m5 10v-4\"/>","promovidos":"<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 2 4v2\"/>","escucha":"<path d=\"M4 9v6m4-10v14m4-12v10m4-14v18m4-12v6\"/>"};
+            button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + navIcons[id] + '</svg><span>' + title + '</span>';
             button.onclick = () => select(id);
             button.onkeydown = event => {
                 const buttons = [...navigation.querySelectorAll('button')];
@@ -238,6 +245,23 @@ const mobileDashboard = (() => {
             const node = document.getElementById(id), marker = document.createComment(id);
             node.before(marker); positions.push({ node, marker, view });
         }
+        const appbar = document.createElement('header'); appbar.className = 'mobile-appbar';
+        appbar.innerHTML = '<img class="mobile-brand-mark" src="/static/gota.PNG" alt="Logo Partido Verde"><div><strong>City V</strong><span>Inteligencia territorial</span></div><a href="/logout/" class="mobile-logout">Salir</a>';
+        appbar.querySelector('strong').textContent = document.querySelector('.sidebar-titulo').textContent;
+        workspace.prepend(appbar);
+        const padronUpload = document.createElement('button'); padronUpload.type = 'button'; padronUpload.className = 'mobile-upload btn-magenta';
+        padronUpload.textContent = 'Cargar padrón global (Excel)';
+        padronUpload.onclick = () => document.getElementById('file-promovidos-global').click();
+        panels.promovidos.prepend(padronUpload);
+        const legend = document.getElementById('leyenda-mapa');
+        const legendBody = document.createElement('div'); legendBody.id = 'legend-body';
+        while (legend.firstChild) legendBody.appendChild(legend.firstChild);
+        const legendToggle = document.createElement('button'); legendToggle.type = 'button'; legendToggle.id = 'legend-toggle';
+        legendToggle.setAttribute('aria-controls', 'legend-body'); legendToggle.textContent = 'Intensidad de voto';
+        legendToggle.onclick = () => { legendBody.hidden = !legendBody.hidden; legendToggle.setAttribute('aria-expanded', String(!legendBody.hidden)); };
+        legend.append(legendToggle, legendBody);
+        function adaptLegend() { legendBody.hidden = media.matches; legendToggle.setAttribute('aria-expanded', String(!media.matches)); }
+        media.addEventListener('change', adaptLegend); adaptLegend();
         document.body.append(workspace, navigation);
         media.addEventListener('change', layout);
         layout();

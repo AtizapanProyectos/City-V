@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}" />
     <link href="{% static 'vendor/montserrat/montserrat.css' %}" rel="stylesheet">
     <script defer src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'css/mapa.css' %}?v=12.0">
+    <link rel="stylesheet" href="{% static 'css/mapa.css' %}?v=neutral-1">
+    <link rel="stylesheet" href="{% static 'css/institucional.css' %}?v=1">
 </head>
 <body>
 
@@ -168,7 +169,7 @@
                 <!-- Sub-vista 2: Cargar Excel desde el cuadrante -->
                 <div id="vista-promovidos-excel" class="drop-zone-quadrant" style="display: none;" onclick="document.getElementById('file-promovidos-global').click()">
                     <div class="drop-zone-inner">
-                        <span style="font-size: 22px;">📄</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg>
                         <b>Cargar archivo Excel de Promovidos</b>
                         <small>Haz clic aquí para seleccionar tu archivo .xlsx o .xls</small>
                     </div>
@@ -355,7 +356,7 @@
             <!-- Pestaña 3: Subir Excel -->
             <div id="vista-modal-prom-excel" style="display: none;">
                 <div class="drop-zone-modal" onclick="document.getElementById('file-promovidos-global').click()">
-                    <div style="font-size: 38px; margin-bottom: 10px;">📊</div>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h16M7 16V9m5 7V4m5 12v-5"/></svg>
                     <h3 style="color: var(--pan-navy); font-size: 16px; margin-bottom: 6px;">Selecciona tu archivo Excel de Promovidos</h3>
                     <p style="color: var(--c-muted); font-size: 12.5px; margin-bottom: 16px;">El sistema leerá la pestaña <b>Registro</b> e importará automáticamente todos los promovidos.</p>
                     <button type="button" class="btn-proyeccion" style="padding: 10px 24px; font-size: 12.5px;">Buscar archivo .xlsx en mi equipo</button>
@@ -440,7 +441,7 @@
     </div>
 
     <script defer src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
-    <script defer src="{% static 'js/dashboard.js' %}?v=12.0"></script>
-    <script defer src="{% static 'js/mapa.js' %}?v=12.0"></script>
+    <script defer src="{% static 'js/dashboard.js' %}?v=neutral-1"></script>
+    <script defer src="{% static 'js/mapa.js' %}?v=neutral-1"></script>
 </body>
 </html>

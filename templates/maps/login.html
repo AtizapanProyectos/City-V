@@ -374,8 +374,9 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
+    <link rel="stylesheet" href="{% static 'css/institucional.css' %}?v=1">
 </head>
-<body>
+<body class="login-page">
 
     <div class="electoral-grid-bg"></div>
     <div class="blob blob-1"></div>
@@ -410,7 +411,7 @@
 
             {% if error %}
             <div class="error-alert" role="alert">
-                <span>⚠️ {{ error }}</span>
+                <span>{{ error }}</span>
             </div>
             {% endif %}
 
@@ -439,8 +440,8 @@
 
             <div class="login-footer">
                 <span class="footer-item"><i class="footer-dot"></i> Padrón Activo</span>
-                <span class="footer-item">📊 Conteo Seccional</span>
-                <span class="footer-item">🗳️ Voto Seguro</span>
+                <span class="footer-item"><i class="footer-dot"></i> Conteo Seccional</span>
+                <span class="footer-item"><i class="footer-dot"></i> Voto Seguro</span>
             </div>
         </div>
     </main>

@@ -58,16 +58,17 @@ test('timeouts and HTTP errors are visible and no request remains cached', async
 });
 
 test('hidden charts wait for visibility and updates reuse the canvas instance', () => {
-    let visible = false, creations = 0, updates = 0;
+    let visible = false, creations = 0, updates = 0, stops = 0;
     const charts = new Map();
     class Chart {
         static instances = {};
         static getChart(canvas) { return charts.get(canvas); }
         constructor(context, config) {
-            this.canvas = context.canvas || context; this.config = config;
+            this.canvas = context.canvas || context; this.config = config; this.options = config.options;
             charts.set(this.canvas, this); Chart.instances[creations++] = this;
         }
         update(mode) { assert.equal(mode, 'none'); updates++; }
+        stop() { stops++; }
         resize() {}
     }
     const canvas = { clientWidth: 200, getClientRects: () => visible ? [1] : [], closest: () => null };
@@ -78,7 +79,13 @@ test('hidden charts wait for visibility and updates reuse the canvas instance', 
     visible = true;
     state.flushDashboardCharts();
     assert.equal(creations, 1);
+    assert.equal(stops, 1);
+    assert.equal(updates, 1);
     state.renderDashboardChart({ canvas }, { ...config, data: { values: [2] } });
     assert.equal(creations, 1);
-    assert.equal(updates, 1);
+    assert.equal(updates, 2);
+    visible = false;
+    state.flushDashboardCharts();
+    assert.equal(stops, 1);
+    assert.equal(updates, 2);
 });
